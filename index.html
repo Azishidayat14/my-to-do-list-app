@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <title>To-Do List</title>
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/4697/4697260.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>To-Do List</h1>
+            <p id="date-display"></p>
+        </header>
+
+        <div class="input-section">
+            <input type="text" id="todo-input" placeholder="Tambah tugas baru...">
+            <button id="add-btn">Add</button>
+        </div>
+
+        <div class="filter-section">
+            <span class="filter active" data-filter="all">Semua</span>
+            <span class="filter" data-filter="pending">Belum</span>
+            <span class="filter" data-filter="completed">Selesai</span>
+            <button id="clear-all">Hapus Semua</button>
+        </div>
+
+        <ul id="todo-list"></ul>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker terdaftar!', reg))
+                    .catch(err => console.log('Pendaftaran Service Worker gagal:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
